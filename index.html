@@ -178,7 +178,7 @@
             }
         }
 
-        /* NEW: optgroup styling */
+        /* Select styling */
         select optgroup {
             font-weight: bold;
             color: #333;
@@ -197,82 +197,102 @@
 </div>
 
 <div class="container">
+
+    <!-- ==================== SIDEBAR ==================== -->
     <div class="card sidebar">
-    <!-- Room Dimensions FIRST -->
-<h2>Surface Dimensions</h2>
 
-<label>Surface length (mm)</label>
-<input type="number" id="roomL" value="20000">
+        <h2>Surface Dimensions</h2>
 
-<label>Surface width (mm)</label>
-<input type="number" id="roomW" value="11000">
+        <label>Surface length (mm)</label>
+        <input type="number" id="roomL" value="20000">
 
-<div class="divider"></div>
+        <label>Surface width (mm)</label>
+        <input type="number" id="roomW" value="11000">
 
-<!-- Panel Dimensions SECOND -->
-<h2>Panel Dimensions</h2>
+        <div class="divider"></div>
 
-<label>Panel length (mm)</label>
-<input type="number" id="panelL" value="3000">
+        <h2>Panel Dimensions</h2>
 
-<label>Panel width (mm)</label>
-<input type="number" id="panelW" value="200">
+        <label>Panel length (mm)</label>
+        <input type="number" id="panelL" value="3000">
 
-<div class="divider"></div>
+        <label>Panel width (mm)</label>
+        <input type="number" id="panelW" value="200">
 
-    <!-- Generate Offsets SECOND -->
-    <h3>Stagger Pattern Settings</h3>
+        <div class="divider"></div>
 
-    <label>Number of Offsets</label>
-    <input type="number" id="count" value="100">
+        <h3>Stagger Pattern Settings</h3>
 
-    <label>Minimum Offset (mm)</label>
-    <input type="number" id="minOffset" value="0">
+        <label>Number of Offsets</label>
+        <input type="number" id="count" value="100">
 
-    <label>Maximum Offset (mm)</label>
-    <input type="number" id="maxOffset" value="3000">
+        <label>Minimum Offset (mm)</label>
+        <input type="number" id="minOffset" value="0">
 
-    <!-- NEW: GROUPED PRESET SELECT -->
-<label>Preset Pattern</label>
-<select id="presetSelect">
+        <label>Maximum Offset (mm)</label>
+        <input type="number" id="maxOffset" value="3000">
 
-    <optgroup label="Basic Patterns">
-        <option value="none">None (Use random min/max)</option>
-        <option value="brick">Brick Stagger (50%)</option>
-        <option value="random_half">Random 50% Stagger</option>
-        <option value="herringbone">Herringbone Style</option>
-        <option value="european">European Random (¼ ½ ¾)</option>
-        <option value="american">American 1/3 – 2/3</option>
-    </optgroup>
+        <label>Preset Pattern</label>
+        <select id="presetSelect">
+            <optgroup label="Basic Patterns">
+                <option value="none">None</option>
+                <option value="brick">Brick Stagger (50%)</option>
+                <option value="random_half">Random 50% Stagger</option>
+            </optgroup>
 
-    <optgroup label="Advanced Patterns">
-        <option value="quarter">Quarter Stagger (25%)</option>
-        <option value="thirds">Third Stagger (33% / 66%)</option>
-        <option value="drift">Random Drift ±10%</option>
-        <option value="pack">Mixed Board Pack</option>
-        <option value="scandi">Scandinavian Shuffle</option>
-        <option value="designer4">4-Row Designer Cycle</option>
-    </optgroup>
+            <optgroup label="Pro Patterns (Upgrade)">
+                <option disabled>Herringbone (Pro Only)</option>
+                <option disabled>European Random (Pro Only)</option>
+                <option disabled>American (Pro Only)</option>
+                <option disabled>Quarter Stagger (Pro Only)</option>
+                <option disabled>Third Stagger (Pro Only)</option>
+                <option disabled>Drift (Pro Only)</option>
+                <option disabled>Mixed Board Pack (Pro Only)</option>
+                <option disabled>Scandi Shuffle (Pro Only)</option>
+                <option disabled>4-Row Designer Cycle (Pro Only)</option>
+            </optgroup>
+        </select>
 
-</select>
+        <a href="https://pro.panelr.io" target="_blank">
+            <button class="btn pro-btn">Unlock Pro Patterns</button>
+        </a>
 
-    <button class="btn" id="generateOffsets">Generate Pattern</button>
+        <button class="btn" id="generateOffsets">Generate Pattern</button>
 
-    <div class="divider"></div>
+        <div class="divider"></div>
 
-<h2 class="pro-title">PRO Tools</h2>
+        <!-- Upgrade Banner -->
+        <div style="
+            background:#ffe7e7;
+            padding:10px;
+            margin-bottom:15px;
+            border-left:4px solid #b30000;
+            border-radius:4px;
+        ">
+            <strong>Unlock Panelr Pro</strong><br>
+            Get DXF export, CSV import, advanced patterns, and unlimited layouts.<br>
+            <a href="https://pro.panelr.io" 
+               style="color:#b30000; font-weight:bold; text-decoration:underline;" 
+               target="_blank">
+                Go to Panelr Pro →
+            </a>
+        </div>
 
-<label>Upload Offsets (CSV)</label>
-<input type="file" id="offsetFile" accept=".csv">
+        <h2 class="pro-title">PRO Tools</h2>
+        <p style="color:#b30000; font-size:14px; margin-bottom:10px;">
+            These features are available in Panelr Pro.
+        </p>
 
-<button class="btn" id="downloadCSV">Export CSV</button>
+        <a href="https://pro.panelr.io" target="_blank">
+            <button class="btn pro-btn">Upgrade to Panelr Pro</button>
+        </a>
 
-<button class="btn pro-btn" id="exportDXF">Export DXF</button>
-
-</div>
+    </div> <!-- END SIDEBAR -->
 
 
+    <!-- ==================== MAIN CONTENT ==================== -->
     <div class="main">
+
         <div class="card">
             <h2>Layout Preview</h2>
             <div class="preview-box">
@@ -284,11 +304,12 @@
             <h2>Edit Offsets</h2>
             <textarea id="offsetEditor" placeholder="Enter comma-separated offset values in mm..."></textarea>
         </div>
-    </div>
-</div>
+
+    </div> <!-- END MAIN -->
+
+</div> <!-- END CONTAINER -->
 
 <script src="script.js"></script>
-
 
 </body>
 </html>
