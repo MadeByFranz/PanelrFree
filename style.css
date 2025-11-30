@@ -1,87 +1,302 @@
+/* ================== RESET / BASE ================== */
+
+* { box-sizing: border-box; }
+
 body {
     margin: 0;
-    font-family: Arial;
-    background: #f5f5f5;
-    transition: 0.3s;
+    font-family: "Inter", Arial, sans-serif;
+    background: #f7f7f8;
+    color: #222;
+    transition: background .3s, color .3s;
 }
 
 body.dark {
-    background: #121212;
-    color: #ddd;
+    background: #101014;
+    color: #e5e5e5;
 }
 
-.header {
-    background: #fff;
-    padding: 15px;
-    border-bottom: 1px solid #ccc;
+/* ================== HEADER ================== */
+
+.app-header {
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    padding: 14px 24px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-body.dark .header {
-    background: #1b1b1b;
+body.dark .app-header {
+    background: #18181dcc;
+    border-bottom-color: #333;
 }
 
-.container {
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.dot-circle {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #8b4eff;
+    border-radius: 50%;
+    margin: 0 3px;
+    vertical-align: baseline;  /* keeps it level with text */
+    transform: translateY(0px);
+}
+
+
+body.dark .dot-circle {
+    background: #b388ff;
+}
+
+.header-actions {
     display: flex;
-    padding: 20px;
+    gap: 14px;
+    align-items: center;
 }
+
+.theme-toggle {
+    background: #ddd;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+body.dark .theme-toggle {
+    background: #333;
+}
+
+.pro-link {
+    color: #8b4eff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ================== FLOATING PRO BADGE ================== */
+
+.pro-floating {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #8b4eff;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    z-index: 20;
+    animation: floatIn .4s ease;
+}
+
+.pro-floating a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes floatIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ================== LAYOUT ================== */
+
+.layout {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+}
+
+.sidebar {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ================== CARDS ================== */
 
 .card {
     background: #fff;
     padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
 }
 
 body.dark .card {
-    background: #1b1b1b;
+    background: #1a1a1f;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
 }
 
-.sidebar {
-    width: 280px;
-    margin-right: 20px;
-}
-.pro-title {
-    color: #b30000;
-    font-weight: bold;
+.card h2 {
+    margin-top: 0;
+    font-size: 18px;
+    margin-bottom: 14px;
 }
 
-.pro-btn {
-    background: #b30000 !important;
-}
+/* ================== INPUTS & SELECTS ================== */
 
-.pro-btn:hover {
-    background: #850000 !important;
-}
-
-
-textarea {
+input, select, textarea {
     width: 100%;
-    height: 200px;
+    padding: 10px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 14px;
 }
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #2a2a2f;
+    color: #eee;
+    border-color: #444;
+}
+
+/* Icon labels */
+.icon-label {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.icon-label .icon {
+    opacity: 0.6;
+    font-size: 14px;
+}
+
+/* Disabled Pro pattern text */
+select optgroup[label^="Pro"] option {
+    color: #aaa;
+}
+
+/* ================== BUTTONS ================== */
+
+.btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.primary-btn {
+    background: #8b4eff;
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: #6f37e8;
+}
+
+/* Generate button spacing */
+.generate-top {
+    margin-bottom: 22px;
+}
+
+/* ================== UPGRADE CARD ================== */
+
+.upgrade-banner {
+    border-left: 5px solid #8b4eff;
+}
+
+.upgrade-banner h3 {
+    margin-top: 0;
+}
+
+.upgrade-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #8b4eff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ================== COLLAPSIBLE SECTIONS ================== */
+
+.sidebar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.collapse-section {
+    margin-bottom: 0px;
+}
+
+.collapse-header {
+    width: 100%;
+    background: #ececf3;
+    padding: 10px;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s;
+}
+
+.collapse-header.open {
+    background: #dcd9ff;
+}
+
+body.dark .collapse-header {
+    background: #2a2a33;
+}
+
+body.dark .collapse-header.open {
+    background: #3a3566;
+}
+
+.collapse-content {
+    display: none;
+    padding-top: 12px;
+}
+
+/* ================== PREVIEW BOX ================== */
 
 .preview-box {
-    background: #e0e0e0;
-    height: 500px;
+    background: #e3e3e6;
+    min-height: 480px;
+    border-radius: 12px;
+    padding: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.preview-box img {
-    max-width: 100%;
-    max-height: 100%;
+body.dark .preview-box {
+    background: #2a2a33;
 }
 
-.btn {
-    width: 100%;
-    padding: 10px;
-    background: #007bff;
-    border: none;
-    color: white;
-    margin: 6px 0;
-    border-radius: 5px; 
-    cursor: pointer;
+/* ================== RESPONSIVE ================== */
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .pro-floating {
+        bottom: 18px;
+        right: 18px;
+    }
 }
