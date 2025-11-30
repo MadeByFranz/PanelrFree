@@ -1,315 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panelr</title>
-    <style>
-        * { box-sizing: border-box; }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        body.dark {
-            background: #121212;
-            color: #ddd;
-        }
-
-        .header {
-            background: #fff;
-            padding: 15px 20px;
-            border-bottom: 1px solid #ccc;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        body.dark .header {
-            background: #1b1b1b;
-            border-bottom-color: #333;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-
-        .toggle-btn {
-            padding: 8px 16px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .container {
-            display: flex;
-            padding: 20px;
-            gap: 20px;
-        }
-
-        .card {
-            background: #fff;
-            padding: 20px;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-
-        body.dark .card {
-            background: #1b1b1b;
-        }
-
-        .sidebar {
-            width: 300px;
-            flex-shrink: 0;
-        }
-
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .divider {
-            height: 1px;
-            background: #ddd;
-            margin: 20px 0;
-        }
-
-        body.dark .divider {
-            background: #333;
-        }
-
-        h2 {
-            margin-top: 0;
-            font-size: 18px;
-        }
-
-        h3 {
-            font-size: 16px;
-            margin: 10px 0;
-        }
-
-        label {
-            display: block;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-
-        input[type="number"], input[type="text"], input[type="file"] {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            background: white;
-        }
-
-        body.dark input[type="number"], 
-        body.dark input[type="text"] {
-            background: #2a2a2a;
-            color: #ddd;
-            border-color: #444;
-        }
-
-        textarea {
-            width: 100%;
-            height: 200px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-family: monospace;
-            background: white;
-        }
-
-        body.dark textarea {
-            background: #2a2a2a;
-            color: #ddd;
-            border-color: #444;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 10px;
-            background: #007bff;
-            border: none;
-            color: white;
-            margin: 6px 0;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .btn:hover {
-            background: #0056b3;
-        }
-
-        .preview-box {
-            background: #e0e0e0;
-            min-height: 500px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 4px;
-            overflow: auto;
-        }
-
-        body.dark .preview-box {
-            background: #2a2a2a;
-        }
-
-        #previewCanvas {
-            max-width: 100%;
-            display: block;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-            }
-        }
-
-        /* Select styling */
-        select optgroup {
-            font-weight: bold;
-            color: #333;
-            padding: 4px 0;
-        }
-    </style>
+    <title>Panelr.io – Stagger Layout Generator</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body class="light">
 
-<div class="header">
-    <div>
-        <h1>Panelr</h1>
-        <div class="subtitle">Stagger Layout Generator</div>
+    <!-- ================= HEADER ================== -->
+    <header class="app-header">
+        <div class="logo">
+            Panelr<span class="dot-circle"></span>io
+        </div>
+
+        <nav class="header-actions">
+            <a class="pro-link" href="https://pro.panelr.io" target="_blank">Upgrade to Pro</a>
+            <button id="themeToggle" class="theme-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <!-- Floating Pro Badge -->
+    <div class="pro-floating">
+        <a href="https://pro.panelr.io" target="_blank">Unlock Pro →</a>
     </div>
-    <button id="themeToggle" class="toggle-btn">🌙 Dark</button>
-</div>
 
-<div class="container">
+    <!-- ================= LAYOUT ================== -->
+    <div class="layout">
 
-    <!-- ==================== SIDEBAR ==================== -->
-    <div class="card sidebar">
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar">
 
-        <h2>Surface Dimensions</h2>
+            <!-- === Generate button now on top === -->
+            <button id="generateOffsets" class="btn primary-btn generate-top">
+                Generate Pattern
+            </button>
 
-        <label>Surface length (mm)</label>
-        <input type="number" id="roomL" value="20000">
+            <!-- Collapsible SIDEBAR GROUP -->
+            <div class="sidebar-group">
 
-        <label>Surface width (mm)</label>
-        <input type="number" id="roomW" value="11000">
+                <!-- SURFACE -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Surface Dimensions</button>
+                    <div class="collapse-content">
 
-        <div class="divider"></div>
+                        <label class="icon-label">Surface length (mm)
+                            <span class="icon">📏</span>
+                        </label>
+                        <input type="number" id="roomL" value="20000">
 
-        <h2>Panel Dimensions</h2>
+                        <label class="icon-label">Surface width (mm)
+                            <span class="icon">📐</span>
+                        </label>
+                        <input type="number" id="roomW" value="11000">
+                    </div>
+                </div>
 
-        <label>Panel length (mm)</label>
-        <input type="number" id="panelL" value="3000">
+                <!-- PANEL -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Panel Dimensions</button>
+                    <div class="collapse-content">
 
-        <label>Panel width (mm)</label>
-        <input type="number" id="panelW" value="200">
+                        <label class="icon-label">Panel length (mm)
+                            <span class="icon">🧱</span>
+                        </label>
+                        <input type="number" id="panelL" value="3000">
 
-        <div class="divider"></div>
+                        <label class="icon-label">Panel width (mm)
+                            <span class="icon">⬛</span>
+                        </label>
+                        <input type="number" id="panelW" value="200">
+                    </div>
+                </div>
 
-        <h3>Stagger Pattern Settings</h3>
+                <!-- PATTERN -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Pattern Settings</button>
+                    <div class="collapse-content">
 
-        <label>Number of Offsets</label>
-        <input type="number" id="count" value="100">
+                        <label class="icon-label">Number of Offsets
+                            <span class="icon">🔢</span>
+                        </label>
+                        <input type="number" id="count" value="100">
 
-        <label>Minimum Offset (mm)</label>
-        <input type="number" id="minOffset" value="0">
+                        <label class="icon-label">Min Offset (mm)
+                            <span class="icon">↔️</span>
+                        </label>
+                        <input type="number" id="minOffset" value="0">
 
-        <label>Maximum Offset (mm)</label>
-        <input type="number" id="maxOffset" value="3000">
+                        <label class="icon-label">Max Offset (mm)
+                            <span class="icon">➡️</span>
+                        </label>
+                        <input type="number" id="maxOffset" value="3000">
 
-        <label>Preset Pattern</label>
-        <select id="presetSelect">
-            <optgroup label="Basic Patterns">
-                <option value="none">None</option>
-                <option value="brick">Brick Stagger (50%)</option>
-                <option value="random_half">Random 50% Stagger</option>
-            </optgroup>
+                        <label class="icon-label">Preset Pattern
+                            <span class="icon">🎲</span>
+                        </label>
+                        <select id="presetSelect">
+                            <optgroup label="Free Patterns">
+                                <option value="none">None</option>
+                                <option value="brick">Brick (50%)</option>
+                                <option value="random_half">Random 50%</option>
+                            </optgroup>
 
-            <optgroup label="Pro Patterns (Upgrade)">
-                <option disabled>Herringbone (Pro Only)</option>
-                <option disabled>European Random (Pro Only)</option>
-                <option disabled>American (Pro Only)</option>
-                <option disabled>Quarter Stagger (Pro Only)</option>
-                <option disabled>Third Stagger (Pro Only)</option>
-                <option disabled>Drift (Pro Only)</option>
-                <option disabled>Mixed Board Pack (Pro Only)</option>
-                <option disabled>Scandi Shuffle (Pro Only)</option>
-                <option disabled>4-Row Designer Cycle (Pro Only)</option>
-            </optgroup>
-        </select>
-
-        <a href="https://pro.panelr.io" target="_blank">
-            <button class="btn pro-btn">Unlock Pro Patterns</button>
-        </a>
-
-        <button class="btn" id="generateOffsets">Generate Pattern</button>
-
-        <div class="divider"></div>
-
-        <!-- Upgrade Banner -->
-        <div style="
-            background:#ffe7e7;
-            padding:10px;
-            margin-bottom:15px;
-            border-left:4px solid #b30000;
-            border-radius:4px;
-        ">
-            <strong>Unlock Panelr Pro</strong><br>
-            Get DXF export, CSV import, advanced patterns, and unlimited layouts.<br>
-            <a href="https://pro.panelr.io" 
-               style="color:#b30000; font-weight:bold; text-decoration:underline;" 
-               target="_blank">
-                Go to Panelr Pro →
-            </a>
-        </div>
-
-        <h2 class="pro-title">PRO Tools</h2>
-        <p style="color:#b30000; font-size:14px; margin-bottom:10px;">
-            These features are available in Panelr Pro.
-        </p>
-
-        <a href="https://pro.panelr.io" target="_blank">
-            <button class="btn pro-btn">Upgrade to Panelr Pro</button>
-        </a>
-
-    </div> <!-- END SIDEBAR -->
-
-
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <div class="main">
-
-        <div class="card">
-            <h2>Layout Preview</h2>
-            <div class="preview-box">
-                <canvas id="previewCanvas"></canvas>
+                            <optgroup label="Pro Patterns">
+                                <option disabled>Herringbone (Pro)</option>
+                                <option disabled>European Random (Pro)</option>
+                                <option disabled>American (Pro)</option>
+                                <option disabled>Quarter (Pro)</option>
+                                <option disabled>Third (Pro)</option>
+                                <option disabled>Drift (Pro)</option>
+                                <option disabled>Mixed Pack (Pro)</option>
+                                <option disabled>Scandi Shuffle (Pro)</option>
+                                <option disabled>Designer Cycle (Pro)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <h2>Edit Offsets</h2>
-            <textarea id="offsetEditor" placeholder="Enter comma-separated offset values in mm..."></textarea>
-        </div>
+            <!-- Upgrade card -->
+            <div class="card upgrade-banner">
+                <h3>Panelr Pro</h3>
+                <p>DXF export, CSV import, advanced patterns, unlimited rows & large surfaces.</p>
+                <a class="upgrade-btn" href="https://pro.panelr.io" target="_blank">Unlock Pro →</a>
+            </div>
 
-    </div> <!-- END MAIN -->
+        </aside>
 
-</div> <!-- END CONTAINER -->
+        <!-- ========== MAIN CONTENT ========== -->
+        <main>
 
-<script src="script.js"></script>
+            <div class="card">
+                <h2>Layout Preview</h2>
+                <div class="preview-box">
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Edit Offsets</h2>
+                <textarea id="offsetEditor"
+                      placeholder="Enter comma-separated offset values in mm..."></textarea>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- COLLAPSE JS -->
+    <script>
+        document.querySelectorAll(".collapse-header").forEach(header => {
+            header.onclick = () => {
+                header.classList.toggle("open");
+                const content = header.nextElementSibling;
+                content.style.display = content.style.display === "block" ? "none" : "block";
+            };
+        });
+    </script>
 
 </body>
 </html>
