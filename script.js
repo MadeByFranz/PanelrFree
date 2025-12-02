@@ -1,9 +1,8 @@
-// ============ THEME TOGGLE ============
+// ============ THEME TOGGLE (UPDATED – NO TEXT SHOWN) ============
 document.getElementById("themeToggle").onclick = () => {
     document.body.classList.toggle("dark");
     document.body.classList.toggle("light");
-    const isDark = document.body.classList.contains("dark");
-    document.getElementById("themeToggle").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    // Icons switch automatically via CSS
 };
 
 // ============================================================
