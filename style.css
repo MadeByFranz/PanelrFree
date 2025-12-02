@@ -47,10 +47,8 @@ body.dark .app-header {
     background: #8b4eff;
     border-radius: 50%;
     margin: 0 3px;
-    vertical-align: baseline;  /* keeps it level with text */
-    transform: translateY(0px);
+    vertical-align: baseline;
 }
-
 
 body.dark .dot-circle {
     background: #b388ff;
@@ -62,6 +60,8 @@ body.dark .dot-circle {
     align-items: center;
 }
 
+/* ================== THEME TOGGLE (UPDATED) ================== */
+
 .theme-toggle {
     background: #ddd;
     border: none;
@@ -69,11 +69,43 @@ body.dark .dot-circle {
     border-radius: 8px;
     cursor: pointer;
     font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
 }
 
 body.dark .theme-toggle {
     background: #333;
 }
+
+/* icons inside toggle */
+.theme-icon {
+    font-size: 20px;
+    line-height: 1;
+    display: none; /* default hidden */
+}
+
+/* Show icon depending on theme */
+body.light .theme-icon.sun {
+    display: inline;
+}
+
+body.light .theme-icon.moon {
+    display: none;
+}
+
+body.dark .theme-icon.sun {
+    display: none;
+}
+
+body.dark .theme-icon.moon {
+    display: inline;
+}
+
+/* ================== END THEME TOGGLE ================== */
 
 .pro-link {
     color: #8b4eff;
@@ -201,7 +233,6 @@ select optgroup[label^="Pro"] option {
     background: #6f37e8;
 }
 
-/* Generate button spacing */
 .generate-top {
     margin-bottom: 22px;
 }
@@ -256,11 +287,11 @@ select optgroup[label^="Pro"] option {
 }
 
 body.dark .collapse-header {
-    background: #2a2a33;
+    background: #fff;
 }
 
 body.dark .collapse-header.open {
-    background: #3a3566;
+    background: #fff;
 }
 
 .collapse-content {
