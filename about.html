@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>About Panelr – Stagger Layout Generator for Builders & Designers</title>
+<meta name="description" content="Learn how Panelr helps carpenters, builders, and designers create precise stagger layouts instantly. Compare Free vs Pro features and pricing.">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About – Panelr.io</title>
+    <link rel="stylesheet" href="style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Panelr.io",
+  "url": "https://panelr.io",
+  "logo": "https://panelr.io/logo.png",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "email": "info@panelr.io",
+      "contactType": "support"
+    }
+  ]
+}
+</script>
+</head>
+<body class="light">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="logo">
+            Panelr<span class="dot-circle"></span>io
+        </div>
+
+        <nav class="header-actions">
+            <a class="pro-link" href="index.html">Home</a>
+            <a class="pro-link" href="https://pro.panelr.io/upgrade" target="_blank">Upgrade to Pro</a>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon sun">☀️</span>
+                <span class="theme-icon moon">🌑</span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="layout" style="max-width: 900px; margin: 40px auto; display: block;">
+
+        <!-- ABOUT PANELR -->
+        <div class="card">
+            <h2>About Panelr</h2>
+            <p>
+                Panelr is a layout generator designed for makers, builders, architects 
+                and DIY users who need fast, clean and precise staggered layout calculations.
+                You simply enter your surface dimensions and panel sizes, choose a pattern, 
+                and Panelr generates accurate offsets and a visual preview instantly.
+            </p>
+            <p>
+                The free version allows basic stagger patterns and layout previews, while 
+                Panelr Pro unlocks advanced tools for professional workflows, such as 
+                DXF export, CSV import, large-surface support, and premium pattern presets.
+            </p>
+        </div>
+
+        <!-- COMPARISON -->
+        <div class="card">
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+                <!-- FREE -->
+                <div style="flex:1; min-width:250px;">
+                    <h3>Free Version</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>Basic random offset generator</li>
+                        <li>Brick pattern (50%)</li>
+                        <li>Random half pattern</li>
+                        <li>Preview canvas</li>
+                        <li>Edit offsets directly</li>
+                        <li>Light/Dark mode</li>
+                    </ul>
+                </div>
+
+                <!-- PRO -->
+                <div style="flex:1; min-width:250px;">
+                    <h3>Pro Version</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>DXF Export (AutoCAD-compatible)</li>
+                        <li>CSV Import / Export</li>
+                        <li>All advanced patterns (Herringbone, Drift, European Random, etc.)</li>
+                        <li>Unlimited rows & large surfaces</li>
+                        <li>Professional workflow tools</li>
+                        <li>Email support</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PRICING -->
+        <div class="card">
+            <h2>Pricing</h2>
+            <p>
+                Panelr Pro is available via subscription on 
+                <a href="https://pro.panelr.io/upgrade" target="_blank">pro.panelr.io</a>.
+            </p>
+
+            <div style="margin-top: 20px;">
+                <h3>Current Pricing</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Annual:</strong> €29.99</li>
+                </ul>
+            </div>
+
+            <p>All plans include instant access, updates, and priority support.</p>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="card">
+            <h2>Contact</h2>
+            <p>If you have questions, feature requests, collaboration ideas or need help, contact us anytime.</p>
+
+            <p><strong>Email:</strong> <a href="mailto:info@panelr.io">info@panelr.io</a></p>
+        </div>
+
+    </div>
+
+    <!-- THEME TOGGLE LOGIC -->
+    <script>
+        document.getElementById("themeToggle").onclick = () => {
+            document.body.classList.toggle("dark");
+            document.body.classList.toggle("light");
+        };
+    </script>
+    
+
+
+
+<footer style="text-align:center; padding:25px; opacity:0.75; font-size:14px; margin-top:40px;">
+<div style="margin-bottom:10px;">
+<a href="about.html" style="margin-right:15px;text-decoration:none;">About</a>
+<a href="privacy.html" style="margin-right:15px;text-decoration:none;">Privacy Policy</a>
+<a href="terms.html" style="margin-right:15px;text-decoration:none;">Terms</a>
+<a href="mailto:info@panelr.io" style="margin-right:15px;text-decoration:none;">Contact</a>
+<a href="https://pro.panelr.io/upgrade" target="_blank" style="text-decoration:none;">Pricing</a>
+</div>
+<div style="max-width:600px;margin:0 auto;font-size:13px;opacity:0.8;line-height:1.4;">
+Panelr.io is a modern stagger layout generator used by builders, carpenters, flooring installers, architects and DIY users.
+</div>
+<div style="margin-top:10px;">© 2025 Panelr.io — All rights reserved.</div>
+</footer>
+
+</body>
+</html>
