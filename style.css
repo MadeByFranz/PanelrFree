@@ -113,31 +113,7 @@ body.dark .theme-icon.moon {
     text-decoration: none;
 }
 
-/* ================== FLOATING PRO BADGE ================== */
 
-.pro-floating {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    background: #8b4eff;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
-    z-index: 20;
-    animation: floatIn .4s ease;
-}
-
-.pro-floating a {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-@keyframes floatIn {
-    from { transform: translateY(20px); opacity: 0; }
-    to   { transform: translateY(0); opacity: 1; }
-}
 
 /* ================== LAYOUT ================== */
 
