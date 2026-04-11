@@ -1,9 +1,13 @@
-// ============ THEME TOGGLE (UPDATED – NO TEXT SHOWN) ============
+// ============ THEME TOGGLE ============
 document.getElementById("themeToggle").onclick = () => {
     document.body.classList.toggle("dark");
     document.body.classList.toggle("light");
-    // Icons switch automatically via CSS
 };
+
+// ============================================================
+// ============ CONFIG ========================================
+// ============================================================
+const FREE_ROW_LIMIT = 50; // free users see up to this many rows
 
 // ============================================================
 // ============ PRESET PATTERNS (FREE ONLY) ====================
@@ -13,8 +17,6 @@ function generatePresetOffsets(preset, panelL, count) {
     const L = panelL;
 
     switch (preset) {
-
-        // ---------- FREE BASIC PATTERNS ONLY ----------
         case "brick":
             for (let i = 0; i < count; i++)
                 offsets.push(i % 2 === 0 ? 0 : L / 2);
@@ -26,7 +28,7 @@ function generatePresetOffsets(preset, panelL, count) {
             return offsets;
 
         default:
-            return null; // any Pro pattern ignored
+            return null;
     }
 }
 
@@ -34,36 +36,47 @@ function generatePresetOffsets(preset, panelL, count) {
 // ============ GENERATE OFFSETS BUTTON =======================
 // ============================================================
 document.getElementById("generateOffsets").onclick = () => {
-    const count = parseInt(document.getElementById("count").value);
-    const min = parseInt(document.getElementById("minOffset").value);
-    const max = parseInt(document.getElementById("maxOffset").value);
-    const panelL = parseFloat(document.getElementById("panelL").value);
+    const count    = parseInt(document.getElementById("count").value);
+    const min      = parseInt(document.getElementById("minOffset").value);
+    const max      = parseInt(document.getElementById("maxOffset").value);
+    const panelL   = parseFloat(document.getElementById("panelL").value);
+    const panelW   = parseFloat(document.getElementById("panelW").value);
+    const roomW    = parseFloat(document.getElementById("roomW").value);
 
     const presetEl = document.getElementById("presetSelect");
-    const preset = presetEl ? presetEl.value : "none";
+    const preset   = presetEl ? presetEl.value : "none";
 
     let offsets;
 
-    // --- FREE: Only brick + random_half allowed ---
     if (preset === "brick" || preset === "random_half") {
         offsets = generatePresetOffsets(preset, panelL, count);
     } else {
-        // Default random min–max
         offsets = [];
         for (let i = 0; i < count; i++) {
             offsets.push(Math.floor(Math.random() * (max - min + 1)) + min);
         }
     }
 
-    // Trim to number of rows
-    const roomW = parseFloat(document.getElementById("roomW").value);
-    const panelW = parseFloat(document.getElementById("panelW").value);
     const nRows = Math.floor(roomW / panelW);
 
-    let usedOffsets = offsets.slice(0, nRows);
+    // MONETISATION: soft row limit for free users
+    const rowLimitBanner = document.getElementById("rowLimitBanner");
+    if (nRows > FREE_ROW_LIMIT) {
+        rowLimitBanner.style.display = "block";
+    } else {
+        rowLimitBanner.style.display = "none";
+    }
+
+    // Cap rows at free limit
+    const cappedRows = Math.min(nRows, FREE_ROW_LIMIT);
+    let usedOffsets = offsets.slice(0, cappedRows);
 
     document.getElementById("offsetEditor").value = usedOffsets.join(",");
     renderLayout();
+
+    // MONETISATION: show pro nudge after first generation
+    const proNudge = document.getElementById("proNudge");
+    if (proNudge) proNudge.style.display = "flex";
 };
 
 // ============================================================
@@ -83,8 +96,8 @@ function parseOffsets() {
 // ============================================================
 function renderLayout() {
     const offsets = parseOffsets();
-    const roomL = parseFloat(document.getElementById("roomL").value);
-    const roomW = parseFloat(document.getElementById("roomW").value);
+    const roomL  = parseFloat(document.getElementById("roomL").value);
+    const roomW  = parseFloat(document.getElementById("roomW").value);
     const panelL = parseFloat(document.getElementById("panelL").value);
     const panelW = parseFloat(document.getElementById("panelW").value);
 
@@ -96,24 +109,43 @@ function renderLayout() {
 // ============================================================
 function drawLayout(offsets, roomL, roomW, panelL, panelW) {
     const canvas = document.getElementById("previewCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx    = canvas.getContext("2d");
 
-    const scaleX = 1000 / roomL;
-    const scaleY = 500 / roomW;
-    const scale = Math.max(scaleX, scaleY);
+    // MOBILE FIX: scale canvas to fit its container width
+    const container  = canvas.parentElement;
+    const maxWidth   = container ? container.clientWidth - 24 : 1000;
+    const maxHeight  = Math.min(500, window.innerHeight * 0.5);
 
-    canvas.width = roomL * scale;
+    const scaleX = maxWidth  / roomL;
+    const scaleY = maxHeight / roomW;
+    const scale  = Math.min(scaleX, scaleY);
+
+    canvas.width  = roomL * scale;
     canvas.height = roomW * scale;
 
+    // Crisp rendering on high-DPI screens
+    const dpr = window.devicePixelRatio || 1;
+    if (dpr > 1) {
+        canvas.style.width  = canvas.width  + "px";
+        canvas.style.height = canvas.height + "px";
+        canvas.width  *= dpr;
+        canvas.height *= dpr;
+        ctx.scale(dpr, dpr);
+    }
+
+    const W = canvas.width  / dpr;
+    const H = canvas.height / dpr;
+
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, W, H);
 
     const numRows = Math.floor(roomW / panelW);
+    const cappedRows = Math.min(numRows, FREE_ROW_LIMIT);
 
-    for (let row = 0; row < numRows; row++) {
-        const y = row * panelW * scale;
+    for (let row = 0; row < cappedRows; row++) {
+        const y      = row * panelW * scale;
         const offset = offsets.length ? (offsets[row % offsets.length] % panelL) : 0;
-        let x = offset;
+        let x        = offset;
 
         if (offset > 0) {
             ctx.fillStyle = "#666";
@@ -137,11 +169,23 @@ function drawLayout(offsets, roomL, roomW, panelL, panelW) {
 
     ctx.strokeStyle = "#000";
     ctx.lineWidth = 2;
-    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeRect(0, 0, W, H);
 }
 
 // ============================================================
 // ============ LIVE OFFSET EDITING ===========================
 // ============================================================
-document.getElementById("offsetEditor")
-        .addEventListener("input", renderLayout);
+document.getElementById("offsetEditor").addEventListener("input", renderLayout);
+
+// ============================================================
+// ============ RESIZE HANDLER — re-render on orientation change
+// ============================================================
+let resizeTimer;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (document.getElementById("offsetEditor").value.trim()) {
+            renderLayout();
+        }
+    }, 200);
+});

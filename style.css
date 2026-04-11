@@ -35,9 +35,13 @@ body.dark .app-header {
     border-bottom-color: #333;
 }
 
+/* FIX 1: Logo is now an <a> tag */
 .logo {
     font-size: 26px;
     font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .dot-circle {
@@ -60,7 +64,7 @@ body.dark .dot-circle {
     align-items: center;
 }
 
-/* ================== THEME TOGGLE (UPDATED) ================== */
+/* ================== THEME TOGGLE ================== */
 
 .theme-toggle {
     background: #ddd;
@@ -69,48 +73,33 @@ body.dark .dot-circle {
     border-radius: 8px;
     cursor: pointer;
     font-size: 18px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    position: relative;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 body.dark .theme-toggle {
     background: #333;
 }
 
-/* icons inside toggle */
 .theme-icon {
     font-size: 20px;
     line-height: 1;
-    display: none; /* default hidden */
-}
-
-/* Show icon depending on theme */
-body.light .theme-icon.sun {
-    display: inline;
-}
-
-body.light .theme-icon.moon {
     display: none;
 }
 
-body.dark .theme-icon.sun {
-    display: none;
-}
-
-body.dark .theme-icon.moon {
-    display: inline;
-}
-
-/* ================== END THEME TOGGLE ================== */
+body.light .theme-icon.sun  { display: inline; }
+body.light .theme-icon.moon { display: none; }
+body.dark  .theme-icon.sun  { display: none; }
+body.dark  .theme-icon.moon { display: inline; }
 
 .pro-link {
     color: #8b4eff;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 /* ================== FLOATING PRO BADGE ================== */
@@ -126,6 +115,8 @@ body.dark .theme-icon.moon {
     box-shadow: 0 5px 20px rgba(0,0,0,0.25);
     z-index: 20;
     animation: floatIn .4s ease;
+    /* Hide on desktop — sidebar already has upgrade CTA */
+    display: none;
 }
 
 .pro-floating a {
@@ -149,6 +140,15 @@ body.dark .theme-icon.moon {
 
 .sidebar {
     width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+main {
+    flex: 1;
+    min-width: 0; /* prevents overflow on flex children */
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -185,6 +185,8 @@ input, select, textarea {
     border: 1px solid #ccc;
     background: #fff;
     font-size: 14px;
+    /* Better touch targets on mobile */
+    min-height: 44px;
 }
 
 body.dark input,
@@ -195,7 +197,6 @@ body.dark textarea {
     border-color: #444;
 }
 
-/* Icon labels */
 .icon-label {
     position: relative;
     display: flex;
@@ -208,7 +209,6 @@ body.dark textarea {
     font-size: 14px;
 }
 
-/* Disabled Pro pattern text */
 select optgroup[label^="Pro"] option {
     color: #aaa;
 }
@@ -216,12 +216,14 @@ select optgroup[label^="Pro"] option {
 /* ================== BUTTONS ================== */
 
 .btn {
-    padding: 12px;
+    padding: 14px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
-    margin-top: 4px;
+    font-size: 16px;
+    min-height: 44px;
+    width: 100%;
 }
 
 .primary-btn {
@@ -233,8 +235,13 @@ select optgroup[label^="Pro"] option {
     background: #6f37e8;
 }
 
+.primary-btn:active {
+    background: #5a2bd6;
+    transform: scale(0.98);
+}
+
 .generate-top {
-    margin-bottom: 22px;
+    margin-bottom: 0;
 }
 
 /* ================== UPGRADE CARD ================== */
@@ -256,6 +263,10 @@ select optgroup[label^="Pro"] option {
     color: #fff;
     text-decoration: none;
     font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
 }
 
 /* ================== COLLAPSIBLE SECTIONS ================== */
@@ -267,31 +278,35 @@ select optgroup[label^="Pro"] option {
 }
 
 .collapse-section {
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .collapse-header {
     width: 100%;
     background: #ececf3;
-    padding: 10px;
+    padding: 12px 14px;
     border: none;
     font-weight: 600;
     border-radius: 8px;
     cursor: pointer;
     text-align: left;
     transition: .2s;
+    min-height: 44px;
 }
 
 .collapse-header.open {
     background: #dcd9ff;
+    border-radius: 8px 8px 0 0;
 }
 
 body.dark .collapse-header {
-    background: #fff;
+    background: #2a2a35;
+    color: #e5e5e5;
 }
 
 body.dark .collapse-header.open {
-    background: #fff;
+    background: #3b2f6e;
+    color: #fff;
 }
 
 .collapse-content {
@@ -303,31 +318,198 @@ body.dark .collapse-header.open {
 
 .preview-box {
     background: #e3e3e6;
-    min-height: 480px;
+    min-height: 300px;
     border-radius: 12px;
     padding: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 body.dark .preview-box {
     background: #2a2a33;
 }
 
-/* ================== RESPONSIVE ================== */
+#previewCanvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
 
-@media (max-width: 900px) {
+/* ================== MONETISATION BANNERS ================== */
+
+/* Shown below canvas after generating */
+.pro-nudge {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #f3eeff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    border: 1px solid #d4b8ff;
+}
+
+body.dark .pro-nudge {
+    background: #2a1f4a;
+    border-color: #5a3fa0;
+    color: #e0d4ff;
+}
+
+.nudge-btn {
+    background: #8b4eff;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+/* Shown when free row limit is exceeded */
+.row-limit-banner {
+    background: #fff8e1;
+    border-left: 5px solid #f59e0b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+body.dark .row-limit-banner {
+    background: #2a2010;
+    border-left-color: #d97706;
+    color: #fde68a;
+}
+
+.row-limit-banner a {
+    color: #8b4eff;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 6px;
+}
+
+/* ================== FOOTER ================== */
+
+.site-footer {
+    text-align: center;
+    padding: 32px 24px;
+    margin-top: 16px;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 14px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.footer-nav a:hover {
+    color: #8b4eff;
+}
+
+.footer-desc {
+    max-width: 600px;
+    margin: 0 auto 10px;
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+.footer-copy {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* ================== RESPONSIVE — MOBILE ================== */
+
+@media (max-width: 768px) {
+
+    /* Stack sidebar above canvas */
     .layout {
         flex-direction: column;
+        padding: 12px;
+        gap: 16px;
     }
 
     .sidebar {
         width: 100%;
+        gap: 16px;
     }
 
+    /* Collapse sections are collapsed by default on mobile (JS handles this) */
+
+    /* Show floating badge on mobile since sidebar scrolls out of view */
     .pro-floating {
-        bottom: 18px;
-        right: 18px;
+        display: block;
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    /* Tighter header on small screens */
+    .app-header {
+        padding: 10px 14px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    /* Hide "Upgrade to Pro" text link on very small screens — badge handles it */
+    .pro-link[href*="upgrade"] {
+        display: none;
+    }
+
+    /* Canvas fills container */
+    #previewCanvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .preview-box {
+        min-height: 200px;
+        padding: 8px;
+    }
+
+    /* Nudge banner stacks on mobile */
+    .pro-nudge {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nudge-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Generate button — big and easy to tap */
+    .generate-top {
+        font-size: 17px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-actions {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 }
