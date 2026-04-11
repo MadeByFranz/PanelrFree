@@ -1,169 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panelr.io – Free Stagger Layout Generator for Panels & Flooring</title>
-  <meta name="description" content="Free stagger layout generator for flooring, cladding and panel installs. Generate row offsets, preview the pattern, and edit offsets live." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<title>Panelr.io – Free Stagger Layout Generator for Panels & Flooring</title>
+<meta name="description" content="Generate fast and accurate stagger layouts for flooring, timber panels, cladding, and more. Free pattern generator with preview and Pro CAD export.">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!--
-    AdSense ready:
-    1. Replace ca-pub-XXXXXXXX with your real publisher ID.
-    2. Uncomment the script below when approved.
-    3. Keep ads on FREE only, not Pro.
-
-    <script async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
-      crossorigin="anonymous"></script>
-  -->
+    <title>Panelr.io – Stagger Layout Generator</title>
+    <link rel="stylesheet" href="style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Panelr.io",
+  "url": "https://panelr.io",
+  "logo": "https://panelr.io/logo.png",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "email": "info@panelr.io",
+      "contactType": "support"
+    }
+  ]
+}
+</script>
 </head>
 <body class="light">
-  <header class="app-header">
-    <a href="/" class="logo" aria-label="Go to Panelr homepage">
-      Panelr<span class="dot-circle"></span>io
-    </a>
 
-    <div class="header-actions">
-      <a href="about.html" class="text-link">About</a>
-      <a href="https://pro.panelr.io" class="pro-link">Upgrade to Pro</a>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
-        <span class="theme-icon sun">☀️</span>
-        <span class="theme-icon moon">🌙</span>
-      </button>
+    <!-- ================= HEADER ================== -->
+    <header class="app-header">
+        <div class="logo">
+            Panelr<span class="dot-circle"></span>io
+        </div>
+
+        <nav class="header-actions">
+             <a class="pro-link" href="about.html">About</a>
+             <a class="pro-link" href="https://pro.panelr.io/upgrade" target="_blank">Upgrade to Pro</a>
+
+        
+            <!-- NEW CLEAN THEME TOGGLE -->
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon sun">☀️</span>
+                <span class="theme-icon moon">🌑</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Floating Pro Badge -->
+    <div class="pro-floating">
+        <a href="https://pro.panelr.io/upgrade" target="_blank">Unlock Pro →</a>
     </div>
-  </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <section class="card generate-top">
-        <h1>Generate Pattern</h1>
-        <p class="muted">Create a stagger layout for flooring, wall panels, cladding, and similar installs.</p>
-        <button id="generateOffsets" class="btn primary-btn" type="button">Generate Pattern</button>
-      </section>
+    <!-- ================= LAYOUT ================== -->
+    <div class="layout">
 
-      <section class="sidebar-group">
-        <div class="card collapse-section">
-          <button class="collapse-header open" type="button">Surface Dimensions</button>
-          <div class="collapse-content open">
-            <label class="input-group">
-              <span class="icon-label">Surface length (mm)</span>
-              <input id="roomL" type="number" inputmode="decimal" value="5000" min="1" />
-            </label>
-            <label class="input-group">
-              <span class="icon-label">Surface width (mm)</span>
-              <input id="roomW" type="number" inputmode="decimal" value="3000" min="1" />
-            </label>
-          </div>
-        </div>
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar">
 
-        <div class="card collapse-section">
-          <button class="collapse-header open" type="button">Panel Dimensions</button>
-          <div class="collapse-content open">
-            <label class="input-group">
-              <span class="icon-label">Panel length (mm)</span>
-              <input id="panelL" type="number" inputmode="decimal" value="1200" min="1" />
-            </label>
-            <label class="input-group">
-              <span class="icon-label">Panel width (mm)</span>
-              <input id="panelW" type="number" inputmode="decimal" value="200" min="1" />
-            </label>
-          </div>
-        </div>
+            <!-- === Generate button now on top === -->
+            <button id="generateOffsets" class="btn primary-btn generate-top">
+                Generate Pattern
+            </button>
 
-        <div class="card collapse-section">
-          <button class="collapse-header open" type="button">Pattern Settings</button>
-          <div class="collapse-content open">
-            <label class="input-group">
-              <span class="icon-label">Number of offsets</span>
-              <input id="count" type="number" inputmode="numeric" value="8" min="1" />
-            </label>
-            <label class="input-group">
-              <span class="icon-label">Min offset (mm)</span>
-              <input id="minOffset" type="number" inputmode="decimal" value="150" min="0" />
-            </label>
-            <label class="input-group">
-              <span class="icon-label">Max offset (mm)</span>
-              <input id="maxOffset" type="number" inputmode="decimal" value="600" min="0" />
-            </label>
-            <label class="input-group">
-              <span class="icon-label">Preset pattern</span>
-              <select id="presetSelect">
-                <option value="none">None</option>
-                <option value="brick">Brick (50%)</option>
-                <option value="random_half">Random 50%</option>
-                <option value="herringbone" disabled>Herringbone (Pro)</option>
-                <option value="european" disabled>European Random (Pro)</option>
-                <option value="american" disabled>American (Pro)</option>
-                <option value="quarter" disabled>Quarter (Pro)</option>
-                <option value="thirds" disabled>Third (Pro)</option>
-                <option value="drift" disabled>Drift (Pro)</option>
-                <option value="pack" disabled>Mixed Pack (Pro)</option>
-                <option value="scandi" disabled>Scandi Shuffle (Pro)</option>
-                <option value="designer4" disabled>Designer Cycle (Pro)</option>
-              </select>
-            </label>
-          </div>
-        </div>
-      </section>
+            <!-- Collapsible SIDEBAR GROUP -->
+            <div class="sidebar-group">
 
-      <section class="card upgrade-banner">
-        <h2>Panelr Pro</h2>
-        <p>DXF export, CSV import, advanced patterns, unlimited rows, and large-surface support.</p>
-        <a href="https://pro.panelr.io" class="upgrade-btn">Unlock Pro →</a>
-      </section>
+                <!-- SURFACE -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Surface Dimensions</button>
+                    <div class="collapse-content">
 
-      <section class="card ad-card ad-card-inline" aria-label="Sponsored content area">
-        <div class="ad-label">Sponsored</div>
-        <div class="ad-placeholder">
-          Add your AdSense unit here after approval. Keep this below the controls so free users can still use the tool comfortably.
-        </div>
-      </section>
-    </aside>
+                        <label class="icon-label">Surface length (mm)
+                            <span class="icon">📏</span>
+                        </label>
+                        <input type="number" id="roomL" value="20000">
 
-    <section class="main-panel">
-      <div class="card preview-card">
-        <div class="section-head">
-          <h2>Layout Preview</h2>
-          <button id="demoPreset" class="btn secondary-btn" type="button">Try Demo Room</button>
-        </div>
-        <div class="preview-box">
-          <canvas id="previewCanvas"></canvas>
-        </div>
-      </div>
+                        <label class="icon-label">Surface width (mm)
+                            <span class="icon">📐</span>
+                        </label>
+                        <input type="number" id="roomW" value="11000">
+                    </div>
+                </div>
 
-      <div class="card editor-card">
-        <h2>Edit Offsets</h2>
-        <p class="muted">Edit row starts manually. Separate values with commas, spaces, or new lines.</p>
-        <textarea id="offsetEditor" rows="7" placeholder="0, 300, 600, 150"></textarea>
-      </div>
+                <!-- PANEL -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Panel Dimensions</button>
+                    <div class="collapse-content">
 
-      <section class="card ad-card ad-card-bottom" aria-label="Sponsored content area">
-        <div class="ad-label">Sponsored</div>
-        <div class="ad-placeholder">
-          Secondary ad slot for the free version. Keep it below the preview/editor rather than inside the workflow.
-        </div>
-      </section>
-    </section>
-  </main>
+                        <label class="icon-label">Panel length (mm)
+                            <span class="icon">🧱</span>
+                        </label>
+                        <input type="number" id="panelL" value="3000">
 
-  <a class="pro-floating" href="https://pro.panelr.io">Unlock Pro →</a>
+                        <label class="icon-label">Panel width (mm)
+                            <span class="icon">⬛</span>
+                        </label>
+                        <input type="number" id="panelW" value="200">
+                    </div>
+                </div>
 
-  <footer class="site-footer">
-    <nav class="footer-links">
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:hello@panelr.io">Contact</a>
-      <a href="https://pro.panelr.io">Pricing</a>
-    </nav>
-    <p>Panelr.io is a modern stagger layout generator used by builders, carpenters, flooring installers, architects and DIY users.</p>
-    <p>© 2025 Panelr.io — All rights reserved.</p>
-  </footer>
+                <!-- PATTERN -->
+                <div class="collapse-section">
+                    <button class="collapse-header">Pattern Settings</button>
+                    <div class="collapse-content">
 
-  <script src="script.js"></script>
+                        <label class="icon-label">Number of Offsets
+                            <span class="icon">🔢</span>
+                        </label>
+                        <input type="number" id="count" value="100">
+
+                        <label class="icon-label">Min Offset (mm)
+                            <span class="icon">↔️</span>
+                        </label>
+                        <input type="number" id="minOffset" value="0">
+
+                        <label class="icon-label">Max Offset (mm)
+                            <span class="icon">➡️</span>
+                        </label>
+                        <input type="number" id="maxOffset" value="3000">
+
+                        <label class="icon-label">Preset Pattern
+                            <span class="icon">🎲</span>
+                        </label>
+                        <select id="presetSelect">
+                            <optgroup label="Free Patterns">
+                                <option value="none">None</option>
+                                <option value="brick">Brick (50%)</option>
+                                <option value="random_half">Random 50%</option>
+                            </optgroup>
+
+                            <optgroup label="Pro Patterns">
+                                <option disabled>Herringbone (Pro)</option>
+                                <option disabled>European Random (Pro)</option>
+                                <option disabled>American (Pro)</option>
+                                <option disabled>Quarter (Pro)</option>
+                                <option disabled>Third (Pro)</option>
+                                <option disabled>Drift (Pro)</option>
+                                <option disabled>Mixed Pack (Pro)</option>
+                                <option disabled>Scandi Shuffle (Pro)</option>
+                                <option disabled>Designer Cycle (Pro)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upgrade card -->
+            <div class="card upgrade-banner">
+                <h3>Panelr Pro</h3>
+                <p>DXF export, CSV import, advanced patterns, unlimited rows & large surfaces.</p>
+                <a class="upgrade-btn" href="https://pro.panelr.io/upgrade" target="_blank">Unlock Pro →</a>
+            </div>
+
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main>
+
+            <div class="card">
+                <h2>Layout Preview</h2>
+                <div class="preview-box">
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Edit Offsets</h2>
+                <textarea id="offsetEditor"
+                      placeholder="Enter comma-separated offset values in mm..."></textarea>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- COLLAPSE JS -->
+    <script>
+        document.querySelectorAll(".collapse-header").forEach(header => {
+            header.onclick = () => {
+                header.classList.toggle("open");
+                const content = header.nextElementSibling;
+                content.style.display = content.style.display === "block" ? "none" : "block";
+            };
+        });
+    </script>
+
+
+
+<footer style="text-align:center; padding:25px; opacity:0.75; font-size:14px; margin-top:40px;">
+<div style="margin-bottom:10px;">
+<a href="about.html" style="margin-right:15px;text-decoration:none;">About</a>
+<a href="privacy.html" style="margin-right:15px;text-decoration:none;">Privacy Policy</a>
+<a href="terms.html" style="margin-right:15px;text-decoration:none;">Terms</a>
+<a href="mailto:info@panelr.io" style="margin-right:15px;text-decoration:none;">Contact</a>
+<a href="https://pro.panelr.io/upgrade" target="_blank" style="text-decoration:none;">Pricing</a>
+</div>
+<div style="max-width:600px;margin:0 auto;font-size:13px;opacity:0.8;line-height:1.4;">
+Panelr.io is a modern stagger layout generator used by builders, carpenters, flooring installers, architects and DIY users.
+</div>
+<div style="margin-top:10px;">© 2025 Panelr.io — All rights reserved.</div>
+</footer>
+
 </body>
 </html>
