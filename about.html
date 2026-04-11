@@ -1,150 +1,357 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>About Panelr – Stagger Layout Generator for Builders & Designers</title>
-<meta name="description" content="Learn how Panelr helps carpenters, builders, and designers create precise stagger layouts instantly. Compare Free vs Pro features and pricing.">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About – Panelr.io</title>
-    <link rel="stylesheet" href="style.css" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Panelr.io",
-  "url": "https://panelr.io",
-  "logo": "https://panelr.io/logo.png",
-  "contactPoint": [
-    {
+  <title>About Panelr – Stagger Layout Generator for Flooring, Tiles, Bricks &amp; Cladding</title>
+  <meta name="description" content="Learn how Panelr helps builders, tilers, carpenters and interior designers create precise stagger layouts for flooring, wall tiles, brickwork, timber cladding and more. Free and Pro versions available.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8b4eff">
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Panelr.io",
+    "url": "https://panelr.io",
+    "logo": "https://panelr.io/logo.png",
+    "contactPoint": [{
       "@type": "ContactPoint",
       "email": "info@panelr.io",
       "contactType": "support"
+    }]
+  }
+  </script>
+  <style>
+    .about-wrap {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
-  ]
-}
-</script>
+    .about-wrap h1 {
+      font-size: 32px;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .about-wrap h2 {
+      font-size: 22px;
+      margin: 0 0 12px;
+      color: #8b4eff;
+    }
+    .about-wrap h3 {
+      font-size: 17px;
+      margin: 20px 0 8px;
+    }
+    .about-wrap p {
+      line-height: 1.8;
+      margin: 0 0 14px;
+    }
+    .about-wrap ul {
+      margin: 0 0 14px 20px;
+      line-height: 1.9;
+    }
+    .use-case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .use-case-item {
+      background: #f3eeff;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid #8b4eff;
+    }
+    body.dark .use-case-item {
+      background: #1f1635;
+    }
+    .use-case-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .use-case-item p {
+      font-size: 13px;
+      margin: 0;
+      opacity: 0.85;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 600px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .about-wrap h1 { font-size: 24px; }
+    }
+    .plan-card {
+      border-radius: 10px;
+      padding: 20px;
+      border: 2px solid #e5e5e5;
+    }
+    .plan-card.pro {
+      border-color: #8b4eff;
+    }
+    body.dark .plan-card {
+      border-color: #333;
+    }
+    body.dark .plan-card.pro {
+      border-color: #8b4eff;
+    }
+    .plan-card h3 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .plan-card .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #8b4eff;
+      margin: 8px 0 16px;
+    }
+    .plan-card .price span {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .hero-intro {
+      background: linear-gradient(135deg, #8b4eff11, #c084fc11);
+      border-radius: 16px;
+      padding: 36px;
+      border: 1px solid #ddd;
+    }
+    body.dark .hero-intro {
+      border-color: #333;
+    }
+  </style>
 </head>
 <body class="light">
 
-    <!-- HEADER -->
-    <header class="app-header">
-        <div class="logo">
-            Panelr<span class="dot-circle"></span>io
-        </div>
+<!-- HEADER -->
+<header class="app-header">
+  <a href="/" class="logo" aria-label="Panelr home">
+    Panelr<span class="dot-circle"></span>io
+  </a>
+  <nav class="header-actions">
+    <a class="pro-link" href="/">Home</a>
+    <a class="pro-link" href="https://pro.panelr.io/upgrade" target="_blank">Upgrade to Pro</a>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-icon sun">☀️</span>
+      <span class="theme-icon moon">🌑</span>
+    </button>
+  </nav>
+</header>
 
-        <nav class="header-actions">
-            <a class="pro-link" href="index.html">Home</a>
-            <a class="pro-link" href="https://pro.panelr.io/upgrade" target="_blank">Upgrade to Pro</a>
-            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-                <span class="theme-icon sun">☀️</span>
-                <span class="theme-icon moon">🌑</span>
-            </button>
-        </nav>
-    </header>
+<div class="about-wrap">
 
-    <div class="layout" style="max-width: 900px; margin: 40px auto; display: block;">
+  <!-- HERO -->
+  <div class="card hero-intro">
+    <h1>The smarter way to plan stagger layouts</h1>
+    <p>Panelr is a free online stagger layout generator built for builders, tilers, carpenters, interior designers and DIY enthusiasts. Whether you're laying hardwood flooring, setting wall tiles, planning brickwork, or designing a feature cladding wall, Panelr calculates your offset pattern instantly and shows you a live visual preview — no spreadsheets, no guesswork.</p>
+    <p>Enter your surface size and material dimensions, choose a pattern, and Panelr generates the exact offset values for every row. The Pro version adds DXF export for CAD workflows, CSV import for large projects, and a full library of advanced patterns used by professionals around the world.</p>
+    <a class="upgrade-btn" href="/">Try it free →</a>
+  </div>
 
-        <!-- ABOUT PANELR -->
-        <div class="card">
-            <h2>About Panelr</h2>
-            <p>
-                Panelr is a layout generator designed for makers, builders, architects 
-                and DIY users who need fast, clean and precise staggered layout calculations.
-                You simply enter your surface dimensions and panel sizes, choose a pattern, 
-                and Panelr generates accurate offsets and a visual preview instantly.
-            </p>
-            <p>
-                The free version allows basic stagger patterns and layout previews, while 
-                Panelr Pro unlocks advanced tools for professional workflows, such as 
-                DXF export, CSV import, large-surface support, and premium pattern presets.
-            </p>
-        </div>
+  <!-- WHAT IS A STAGGER LAYOUT -->
+  <div class="card">
+    <h2>What is a stagger layout?</h2>
+    <p>A stagger layout — sometimes called an offset pattern or running bond — is the arrangement of rectangular materials like planks, tiles, bricks or panels where each row is shifted horizontally relative to the one above or below it. This shift is called the <strong>offset</strong>, and it is measured in millimetres from the start of the row.</p>
+    <p>Stagger layouts serve two purposes: structural and aesthetic. Structurally, staggering the joints distributes load more evenly and prevents long continuous seams that can become weak points over time. Aesthetically, the pattern gives a surface rhythm and movement — from the classic 50% brick bond to complex designer patterns used in high-end interiors.</p>
+    <p>Calculating stagger layouts by hand is tedious and error-prone, especially across large surfaces or with non-standard panel sizes. A small miscalculation in the first row compounds across every subsequent row, leading to waste, rework and costly delays on site. Panelr eliminates this entirely.</p>
+  </div>
 
-        <!-- COMPARISON -->
-        <div class="card">
-
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-
-                <!-- FREE -->
-                <div style="flex:1; min-width:250px;">
-                    <h3>Free Version</h3>
-                    <ul style="margin-left: 20px;">
-                        <li>Basic random offset generator</li>
-                        <li>Brick pattern (50%)</li>
-                        <li>Random half pattern</li>
-                        <li>Preview canvas</li>
-                        <li>Edit offsets directly</li>
-                        <li>Light/Dark mode</li>
-                    </ul>
-                </div>
-
-                <!-- PRO -->
-                <div style="flex:1; min-width:250px;">
-                    <h3>Pro Version</h3>
-                    <ul style="margin-left: 20px;">
-                        <li>DXF Export (AutoCAD-compatible)</li>
-                        <li>CSV Import / Export</li>
-                        <li>All advanced patterns (Herringbone, Drift, European Random, etc.)</li>
-                        <li>Unlimited rows & large surfaces</li>
-                        <li>Professional workflow tools</li>
-                        <li>Email support</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- PRICING -->
-        <div class="card">
-            <h2>Pricing</h2>
-            <p>
-                Panelr Pro is available via subscription on 
-                <a href="https://pro.panelr.io/upgrade" target="_blank">pro.panelr.io</a>.
-            </p>
-
-            <div style="margin-top: 20px;">
-                <h3>Current Pricing</h3>
-                <ul style="margin-left: 20px;">
-                    <li><strong>Annual:</strong> €29.99</li>
-                </ul>
-            </div>
-
-            <p>All plans include instant access, updates, and priority support.</p>
-        </div>
-
-        <!-- CONTACT -->
-        <div class="card">
-            <h2>Contact</h2>
-            <p>If you have questions, feature requests, collaboration ideas or need help, contact us anytime.</p>
-
-            <p><strong>Email:</strong> <a href="mailto:info@panelr.io">info@panelr.io</a></p>
-        </div>
-
+  <!-- USE CASES -->
+  <div class="card">
+    <h2>What can Panelr be used for?</h2>
+    <p>Panelr works for any rectangular material laid in rows. Here are the most common use cases:</p>
+    <div class="use-case-grid">
+      <div class="use-case-item">
+        <strong>🪵 Hardwood &amp; Laminate Flooring</strong>
+        <p>Calculate offsets for timber floor boards across large rooms. Avoid H-joints and maintain minimum end-gap rules required by most flooring manufacturers.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🧱 Brickwork &amp; Blockwork</strong>
+        <p>Plan running bond, common bond and Flemish bond patterns for internal and external brickwork. Works for standard bricks, blocks and pavers.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🔲 Wall &amp; Floor Tiles</strong>
+        <p>Design offset tile layouts for kitchens, bathrooms, feature walls and outdoor terraces. Preview brick-bond, third-offset and stacked tile arrangements before ordering.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🏠 Timber Cladding &amp; Weatherboard</strong>
+        <p>Generate stagger patterns for horizontal and vertical timber cladding on residential and commercial facades. Optimise board usage to reduce offcuts.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🎨 Interior Design &amp; Feature Walls</strong>
+        <p>Create decorative panel layouts for living rooms, offices, hotels and retail spaces. Use advanced patterns like herringbone and designer cycles for unique results.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🏗️ Decking &amp; Composite Boards</strong>
+        <p>Plan deck board layouts with accurate stagger offsets. Ensure structural staggering meets building code requirements and looks great from every angle.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>🪨 Stone &amp; Slate Cladding</strong>
+        <p>Apply stagger patterns to cut stone, slate tiles and reconstituted stone panels for walls, fireplaces and feature surrounds.</p>
+      </div>
+      <div class="use-case-item">
+        <strong>📐 Architects &amp; Draftspeople</strong>
+        <p>Use Pro's DXF export to bring stagger layouts directly into AutoCAD, Revit or SketchUp. Accurate to the millimetre, ready to dimension and annotate.</p>
+      </div>
     </div>
+  </div>
 
-    <!-- THEME TOGGLE LOGIC -->
-    <script>
-        document.getElementById("themeToggle").onclick = () => {
-            document.body.classList.toggle("dark");
-            document.body.classList.toggle("light");
-        };
-    </script>
-    
+  <!-- HOW IT WORKS -->
+  <div class="card">
+    <h2>How Panelr works</h2>
+    <p>Panelr uses your surface and material dimensions to calculate the horizontal offset for each row of your layout. Here is the step-by-step process:</p>
 
+    <h3>1. Enter your surface dimensions</h3>
+    <p>Type in the total length and width of the surface you are covering, in millimetres. This could be a floor, wall, facade or any flat rectangular area. Panelr works at any scale — from a 600mm splashback to a 50-metre commercial facade.</p>
 
+    <h3>2. Enter your material dimensions</h3>
+    <p>Enter the length and width of the individual tile, plank, brick or panel you are using. If your material has a mortar joint or gap, add that to the dimension — for example, a 200mm tile with a 3mm grout joint should be entered as 203mm.</p>
 
-<footer style="text-align:center; padding:25px; opacity:0.75; font-size:14px; margin-top:40px;">
-<div style="margin-bottom:10px;">
-<a href="about.html" style="margin-right:15px;text-decoration:none;">About</a>
-<a href="privacy.html" style="margin-right:15px;text-decoration:none;">Privacy Policy</a>
-<a href="terms.html" style="margin-right:15px;text-decoration:none;">Terms</a>
-<a href="mailto:info@panelr.io" style="margin-right:15px;text-decoration:none;">Contact</a>
-<a href="https://pro.panelr.io/upgrade" target="_blank" style="text-decoration:none;">Pricing</a>
-</div>
-<div style="max-width:600px;margin:0 auto;font-size:13px;opacity:0.8;line-height:1.4;">
-Panelr.io is a modern stagger layout generator used by builders, carpenters, flooring installers, architects and DIY users.
-</div>
-<div style="margin-top:10px;">© 2025 Panelr.io — All rights reserved.</div>
+    <h3>3. Choose a stagger pattern</h3>
+    <p>Select from the available patterns. The free version includes a random offset generator and the classic 50% brick bond. Panelr Pro includes nine additional patterns: Herringbone, European Random, American (third offset), Quarter (25%), Thirds (33%), Drift, Mixed Board Pack, Scandi Shuffle and Designer 4-Row Cycle.</p>
+
+    <h3>4. Generate and preview</h3>
+    <p>Click Generate Pattern and Panelr instantly calculates an offset value for every row across your surface, then renders a to-scale visual preview on the canvas. You can edit individual offset values directly in the text editor below the canvas if you want to fine-tune the result.</p>
+
+    <h3>5. Export (Pro)</h3>
+    <p>Pro users can export the layout as a DXF file, compatible with AutoCAD, Revit, SketchUp and most CAD software. You can also export the offset list as a CSV, or import your own CSV offset values for full control over the pattern.</p>
+  </div>
+
+  <!-- PATTERNS EXPLAINED -->
+  <div class="card">
+    <h2>Stagger patterns explained</h2>
+    <p>Choosing the right stagger pattern depends on the material, the surface size, and the visual effect you want to achieve. Here is a guide to the most common patterns:</p>
+
+    <h3>Brick bond (50% offset)</h3>
+    <p>The most widely used stagger pattern in construction. Each row is offset by exactly half the panel length, creating the classic brick wall appearance. It is structurally sound, visually balanced, and works with virtually any material. Most flooring manufacturers recommend or require a minimum 50% offset to prevent H-joints — a configuration where four corners meet at a single point, which can cause instability in floating floors.</p>
+
+    <h3>Third offset (33%)</h3>
+    <p>Each row is offset by one third of the panel length, cycling through three positions: 0, 1/3 and 2/3 of the panel length. This is popular for longer format tiles and planks because it creates a more dynamic pattern than the 50% bond while still maintaining a regular, predictable rhythm.</p>
+
+    <h3>Quarter offset (25%)</h3>
+    <p>A subtle, uniform pattern where each row steps forward by a quarter of the panel length. Often used for narrow boards, elongated tiles and formal or traditional interiors where a restrained pattern is preferred.</p>
+
+    <h3>Herringbone</h3>
+    <p>A four-row repeating pattern that cycles through 0%, 50%, 25% and 75% offsets, creating a dynamic zigzag visual rhythm. Herringbone is particularly popular for wood flooring, subway tiles and decorative cladding panels, and has become a staple of contemporary interior design.</p>
+
+    <h3>European Random</h3>
+    <p>Mimics the organic, handlaid appearance of traditional European stone flooring. Offsets are randomised within a structured range, ensuring no two rows look identical while still maintaining the visual cohesion of a controlled layout. Widely used in high-end residential and hospitality projects.</p>
+
+    <h3>Drift pattern</h3>
+    <p>The offset drifts gradually and randomly across rows, creating a flowing, organic appearance rather than a rigid geometric repeat. Ideal for feature walls, large-format cladding and any application where a natural, handcrafted look is desired.</p>
+
+    <h3>Scandi Shuffle</h3>
+    <p>A four-row cycle inspired by Scandinavian interior design principles. It combines fixed positions with subtle random variation, producing a clean but lively pattern well-suited to light timber floors and minimalist interiors.</p>
+  </div>
+
+  <!-- WHO USES PANELR -->
+  <div class="card">
+    <h2>Who uses Panelr?</h2>
+    <p>Panelr is designed to be useful at every level of the construction and design process:</p>
+    <ul>
+      <li><strong>Flooring installers and tilers</strong> use Panelr to calculate offsets before starting a job, reducing on-site measuring time and material waste.</li>
+      <li><strong>Carpenters and joiners</strong> use it for cladding, panelling and decking projects where stagger rules are specified in the design brief.</li>
+      <li><strong>Interior designers and architects</strong> use it during the design phase to visualise different pattern options and present layouts to clients before any material is ordered.</li>
+      <li><strong>Builders and contractors</strong> use the Pro DXF export to include stagger layouts in construction documentation and hand over accurate specifications to trades.</li>
+      <li><strong>DIY homeowners</strong> use it to plan their own tiling, flooring or cladding projects with confidence, knowing the maths is correct before they start cutting.</li>
+      <li><strong>Quantity surveyors</strong> use the layout preview to estimate material quantities and offcut waste more accurately than rule-of-thumb percentages allow.</li>
+    </ul>
+  </div>
+
+  <!-- TIPS -->
+  <div class="card">
+    <h2>Tips for better stagger layouts</h2>
+
+    <h3>Always include joint width in your dimensions</h3>
+    <p>If your tiles have a 2mm grout joint, add 2mm to both the length and width before entering them into Panelr. This ensures your offset calculations account for the full repeat of the pattern, not just the face size of the tile.</p>
+
+    <h3>Respect minimum offset rules</h3>
+    <p>Most flooring and tile manufacturers specify a minimum offset — commonly 150mm or one third of the panel length, whichever is greater. H-joints (where four panel corners meet at a single point) are generally prohibited in floating floor installations as they can cause lipping and movement. Panelr's brick and third-offset patterns automatically avoid H-joints.</p>
+
+    <h3>Start from the centre on feature walls</h3>
+    <p>For symmetrical feature walls — particularly in bathrooms, living rooms and commercial spaces — it is usually better to centre the first row and work outwards, so the cut pieces at each edge are equal in size. Enter half the wall width as your starting offset to achieve this.</p>
+
+    <h3>Account for large surface expansion joints</h3>
+    <p>On outdoor surfaces larger than 6–9 metres, stone, tile and concrete installations typically require expansion joints. Plan where these will fall before generating your stagger layout, and treat each bay as a separate surface in Panelr.</p>
+
+    <h3>Use European Random for a handcrafted appearance</h3>
+    <p>If you are trying to replicate the appearance of natural stone, slate or reclaimed timber, the European Random pattern is the most effective way to achieve the organic irregularity that makes these materials look authentic rather than machine-laid.</p>
+  </div>
+
+  <!-- FREE vs PRO -->
+  <div class="card">
+    <h2>Free vs Pro</h2>
+    <div class="compare-grid">
+      <div class="plan-card">
+        <h3>Free</h3>
+        <div class="price">€0 <span>/ forever</span></div>
+        <ul>
+          <li>Random offset generator</li>
+          <li>Brick bond (50%) pattern</li>
+          <li>Random half pattern</li>
+          <li>Live layout preview canvas</li>
+          <li>Manual offset editing</li>
+          <li>Light &amp; dark mode</li>
+          <li>Up to 50 rows</li>
+        </ul>
+        <a class="upgrade-btn" href="/" style="background:#555;">Use for free →</a>
+      </div>
+      <div class="plan-card pro">
+        <h3>Pro ✦</h3>
+        <div class="price">€29.99 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>DXF export (AutoCAD, Revit, SketchUp)</li>
+          <li>CSV import &amp; export</li>
+          <li>Unlimited rows &amp; large surfaces</li>
+          <li>Herringbone pattern</li>
+          <li>European Random pattern</li>
+          <li>American (1/3) pattern</li>
+          <li>Quarter &amp; Thirds patterns</li>
+          <li>Drift pattern</li>
+          <li>Mixed Board Pack</li>
+          <li>Scandi Shuffle</li>
+          <li>Designer 4-Row Cycle</li>
+          <li>Email support</li>
+        </ul>
+        <a class="upgrade-btn" href="https://pro.panelr.io/upgrade" target="_blank">Unlock Pro →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <h2>Contact &amp; support</h2>
+    <p>Have a question, a feature request, or a bug to report? We would love to hear from you. Panelr is built by a small team and we read every message.</p>
+    <p><strong>Email:</strong> <a href="mailto:info@panelr.io">info@panelr.io</a></p>
+    <p>We typically respond within one business day. Pro users receive priority support.</p>
+  </div>
+
+</div><!-- /about-wrap -->
+
+<script>
+  const t = document.getElementById("themeToggle");
+  if (t) t.onclick = () => {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+  };
+</script>
+
+<footer class="site-footer">
+  <nav class="footer-nav">
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:info@panelr.io">Contact</a>
+    <a href="https://pro.panelr.io/upgrade" target="_blank">Pricing</a>
+  </nav>
+  <p class="footer-desc">Panelr.io is a free stagger layout generator for flooring, tiles, brickwork, cladding and interior design panels.</p>
+  <p class="footer-copy">© 2026 Panelr.io — All rights reserved.</p>
 </footer>
 
 </body>
